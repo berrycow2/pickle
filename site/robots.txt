@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://happy2026year.ru/pickle/sitemap.xml
+
+# Файлы для ИИ-агентов: llms.txt, llms-en.txt, llms-full.txt, ai.txt
