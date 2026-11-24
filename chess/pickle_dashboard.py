@@ -18,6 +18,7 @@ import time
 import urllib.request
 from collections import defaultdict
 from datetime import date, datetime, timedelta
+from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -225,7 +226,7 @@ def svg_hbar(items, color="#e8b34b"):
         y = i * (rh + gap) + 2
         bw = max(p / mx * 320, 2)
         rows.append(
-            f'<text x="0" y="{y + 15}" font-size="13" fill="#ccc">{label}</text>'
+            f'<text x="0" y="{y + 15}" font-size="13" fill="#ccc">{escape(str(label))}</text>'
             f'<rect x="230" y="{y}" width="{bw:.0f}" height="{rh}" fill="{color}" opacity="0.85"/>'
             f'<text x="{236 + bw:.0f}" y="{y + 15}" font-size="12" fill="#999">{p:.1f} / {g}</text>')
     return f'<svg viewBox="0 0 {w} {h}" style="width:100%;max-width:{w}px">{"".join(rows)}</svg>'
@@ -335,8 +336,9 @@ def build():
         info = opp_info(name)
         flag = (info.get("flag") or "").lower()
         emoji = chr(0x1F1E6 + ord(flag[0]) - 97) + chr(0x1F1E6 + ord(flag[1]) - 97) if len(flag) == 2 else "🏳"
+        safe = escape(name, quote=True)
         opp_rows.append(
-            f'<tr><td>{emoji} <a href="{LICHESS}/@/{name}" target="_blank">{name}</a></td>'
+            f'<tr><td>{emoji} <a href="{LICHESS}/@/{safe}" target="_blank">{escape(name)}</a></td>'
             f"<td>{g_rating(games, name)}</td><td>{rec['g']}</td><td>{rec['p']:.1f}</td>"
             f"<td>{rec['last']}</td></tr>")
 
@@ -388,7 +390,8 @@ def build():
     trophies = []
     for g in played:
         if verdict(g) == 1 and (g.get("opponent_rating") or 0) >= 2000:
-            trophies.append(f'<a href="{LICHESS}/{g["game_id"]}">{g["opp"]} '
+            trophies.append(f'<a href="{LICHESS}/{escape(g["game_id"], quote=True)}">'
+                            f'{escape(g["opp"])} '
                             f'({g["opponent_rating"]})</a>')
 
     # таблица партий
@@ -404,9 +407,9 @@ def build():
         rows_html.append(
             f"<tr><td>{g.get('ts','')[:16]}</td>"
             f"<td>{color}</td>"
-            f'<td>{emoji}<a href="{LICHESS}/{g["game_id"]}" target="_blank">{g["opp"]}</a></td>'
+            f'<td>{emoji}<a href="{LICHESS}/{escape(g["game_id"], quote=True)}" target="_blank">{escape(g["opp"])}</a></td>'
             f"<td>{g.get('opponent_rating') or '?'}</td>"
-            f"<td>{g.get('opening') or '—'}</td>"
+            f"<td>{escape(g.get('opening') or '—')}</td>"
             f"<td>{control(g.get('tc'))}</td>"
             f"<td>{g.get('my_moves', '?')}</td>"
             f"<td>{badge}</td>"
