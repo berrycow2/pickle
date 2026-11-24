@@ -491,6 +491,10 @@ def build():
 </body></html>"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html)
+    # зеркало для портала (happy2026year.ru/pickle/chess.html) — Вова обновляет выгрузкой
+    mirror = Path("/srv/share/opencode/pickle-site/chess.html")
+    if mirror.parent.is_dir():
+        mirror.write_text(html)
     print(f"страница обновлена: {OUT} ({len(played)} партий, соперников {len(by_opp)})")
 
 
