@@ -30,8 +30,14 @@ while [ $ATTEMPTS -lt 3 ]; do
   $PY pickle_chess.py challenge "$OPP" --minutes 15 --increment 10 --rated >> "$LOG" 2>&1
   RC=$?
   ST=$($PY -c "import json,sys; print(json.load(open(sys.argv[1])).get('status',''))" "$(ls -t games/*.json | head -1)")
-  [ "$ST" != "aborted" ] && break
-  EXCLUDE="$EXCLUDE$( [ -n "$EXCLUDE" ] && echo , )$OPP"
+  # ретрай при любой «несыгранной» партии: отмена, 404 стрима — новый соперник
+  case "$ST" in
+    aborted|http404)
+      EXCLUDE="$EXCLUDE$( [ -n "$EXCLUDE" ] && echo , )$OPP"
+      sleep 3
+      continue;;
+  esac
+  break
 done
 GID=$(ls -t games/*.json 2>/dev/null | head -1 | xargs -r -n1 basename | cut -d. -f1)
 IMG=""

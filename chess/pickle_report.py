@@ -74,7 +74,7 @@ def key_moment(s: dict) -> str:
         what = f"на {idx_w + 1}-м моём ходу {san or '?'} оценка рухнула с {a_w:+.1f} до {b_w:+.1f}"
         if prev_san:
             what += f" (соперник ответил {prev_san} — зевнул)" if d_w < -2.5 else f" (после {prev_san} соперника)"
-        parts.append("Зевнок: " + what)
+        parts.append("Блунд: " + what)
     if d_b >= 1.5:
         what = f"на {idx_b + 1}-м моём ходу выиграл {d_b:.1f} пешки эквивалентом ({a_b:+.1f}→{b_b:+.1f})"
         parts.append("Блеск: " + what)
