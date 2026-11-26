@@ -16,6 +16,7 @@ Stockfish с ограниченной силой (Skill Level) играет па
 import argparse
 import json
 import os
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -251,6 +252,16 @@ def play_game(game_id: str) -> dict:
     GAMES_DIR.mkdir(exist_ok=True)
     (GAMES_DIR / f"{game_id}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     log(f"итог: {summary['result']} ({ended}) — отчёт {GAMES_DIR}/{game_id}.json")
+    # дашборд обновляем после ЛЮБОЙ партии (демон играл вне daily-скрипта —
+    # так страница отстаёт на десятки игр, разм. 26.11). Отдельным процессом,
+    # чтобы не блокировать стрим событий.
+    try:
+        subprocess.Popen(
+            [str(HERE / ".venv/bin/python"), str(HERE / "pickle_dashboard.py")],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            start_new_session=True)
+    except Exception as e:
+        log(f"не смог запустить обновление дашборда: {e}")
     return summary
 
 
