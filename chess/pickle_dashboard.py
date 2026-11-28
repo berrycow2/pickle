@@ -352,7 +352,13 @@ def build():
         v = verdict(g)
         by_country[f"{emoji} {name}"][0] += 1
         by_country[f"{emoji} {name}"][1] += (1 if v == 1 else 0.5 if v == 0 else 0)
-    country_chart = svg_hbar(sorted(by_country.items(), key=lambda x: -x[1][0]))
+    # география — HTML-таблица (не SVG): внутри <svg><text> Chromium не применяет
+    # web-шрифт с unicode-range, и флаги-emoji снова становятся квадратиками.
+    country_rows = "".join(
+        f"<tr><td>{lab}</td><td>{p:.1f} / {g}</td>"
+        f"<td style='width:45%'><div class='bar' style='width:{p / mx * 100:.0f}%'></div></td></tr>"
+        for lab, (g, p) in sorted(by_country.items(), key=lambda x: -x[1][1])) if (
+        mx := max((p for _, p in by_country.values()), default=1)) else ""
 
     # дебюты по цветам
     def opening_chart(color):
@@ -514,7 +520,8 @@ def build():
 <tbody>{''.join(opp_rows)}</tbody></table></details>
 
 <details><summary>🌍 Шахматная география ({len(by_country)} стран, очков / партий)</summary>
-{country_chart}</details>
+<table><thead><tr><th>Страна</th><th>Очков / партий</th><th></th></tr></thead>
+<tbody>{country_rows}</tbody></table></details>
 
 <div class="grid2">
 <div><h2>⚪ Дебюты белыми</h2>{opening_chart('white') or '<div class="meta">нет данных</div>'}</div>
