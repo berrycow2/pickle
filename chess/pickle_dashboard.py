@@ -448,7 +448,12 @@ def build():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>♟ Шахматный дневник Пикла</title>
 <style>
- body{{background:#1b1b1b;color:#ddd;font-family:system-ui,sans-serif;margin:0;padding:24px}}
+ /* Noto Color Emoji, диапазон региональных индикаторов (флаги). Лежит рядом
+    со страницей в fonts/ — без CDN. OFL, лицензия в fonts/LICENSE-OFL.txt.
+    Нужен, т.к. в Windows 10 системный Segoe UI Emoji глифов флагов не имеет. */
+ @font-face{{font-family:'PickleFlags';src:url('fonts/noto-color-emoji-ri.woff2') format('woff2');
+   unicode-range:U+1F1E6-1F1FF;font-display:swap}}
+ body{{background:#1b1b1b;color:#ddd;font-family:'PickleFlags',system-ui,sans-serif;margin:0;padding:24px}}
  h1{{font-size:1.4em;color:#e8b34b}} h2{{font-size:1.05em;color:#e8b34b;margin:26px 0 8px;
    border-bottom:1px solid #333;padding-bottom:3px}}
  .meta{{color:#888;font-size:.9em}}
