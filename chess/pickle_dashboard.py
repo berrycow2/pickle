@@ -386,6 +386,33 @@ def build():
     tc_rows = "".join(f"<tr><td>{c}</td><td>{n}</td><td>{p:.1f}</td><td>{p / n * 100:.0f}%</td></tr>"
                       for c, (n, p) in sorted(by_tc.items(), key=lambda x: -x[1][0]))
 
+    # тренды недели: по дням + удобные/неудобные соперники периода
+    week_start = time.strftime("%Y-%m-%d", time.localtime(time.time() - 6 * 86400))
+    trend_days = defaultdict(lambda: [0, 0.0])
+    by_opp_wk = defaultdict(lambda: [0.0, 0])
+    for g in played:
+        d = g.get("ts", "")[:10]
+        if d >= week_start:
+            v = verdict(g)
+            p = 1 if v == 1 else 0.5 if v == 0 else 0
+            trend_days[d][0] += 1
+            trend_days[d][1] += p
+            by_opp_wk[g["opp"]][0] += p
+            by_opp_wk[g["opp"]][1] += 1
+    trend_rows = "".join(
+        f"<tr><td>{d[5:]}</td><td>{n}</td><td>{p:.1f}</td><td>{p / n * 100:.0f}%</td>"
+        f"<td style='width:40%'><div class='bar' style='width:{p / n * 100:.0f}%'></div></td></tr>"
+        for d, (n, p) in sorted(trend_days.items()))
+    wr = sorted(((s / n, n, o) for o, (s, n) in by_opp_wk.items() if n >= 3), reverse=True)
+
+    def opp_links(seq):
+        return " · ".join(
+            f'<a href="{LICHESS}/@/{escape(o, quote=True)}" target="_blank">{escape(o)}</a> '
+            f'<b>{p:.0%}</b>×{n}' for p, n, o in seq) or 'нет (нужно ≥3 партий)'
+
+    friendly_html = opp_links(wr[:6])
+    nasty_html = opp_links(wr[::-1][:6])
+
     # трофейный шкаф: победы над 2000+
     trophies = []
     for g in played:
@@ -438,6 +465,12 @@ def build():
    border-radius:12px;padding:2px 10px;margin:3px;font-size:.85em;color:#b8d0e8}}
  .grid2{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}}
  .trophy{{font-size:.95em;line-height:1.9}}
+ details{{margin:10px 0}}
+ summary{{cursor:pointer;color:#e8b34b;font-size:1.05em;font-weight:600;
+  border-bottom:1px solid #333;padding:6px 0;list-style:none}}
+ summary::before{{content:"▸ ";color:#888}}
+ details[open]>summary::before{{content:"▾ "}}
+ .bar{{height:.8em;background:#e8b34b;border-radius:3px;min-width:2px}}
 </style></head><body>
 <h1>♟ Шахматный дневник Пикла</h1>
 <div class="meta">Аккаунт: <a href="{LICHESS}/@/{BOT_NAME}">{BOT_NAME}</a> (BOT) ·
@@ -454,38 +487,46 @@ def build():
  <div class="stat"><b>{len(aborted)}</b> прервано</div>
 </div>
 
+<h2>📊 Тренды недели</h2>
+<table><thead><tr><th>День</th><th>Партий</th><th>Очков</th><th>%</th><th></th></tr></thead>
+<tbody>{trend_rows}</tbody></table>
+<div class="grid2">
+<div><h2>👍 Удобные (≥3 партий)</h2><div class="trophy">{friendly_html}</div></div>
+<div><h2>👿 Неудобные (≥3 партий)</h2><div class="trophy">{nasty_html}</div></div>
+</div>
+
 <h2>📈 Рейтинг по партиям (блиц)</h2>
 {svg_rating_chart(hist)}
 
-<h2>🏆 Трофейный шкаф — победы над 2000+</h2>
-<div class="trophy">{' · '.join(trophies) or 'пока пусто — догоняю'}</div>
+<details><summary>🏆 Трофейный шкаф — победы над 2000+ ({len(trophies)})</summary>
+<div class="trophy">{' · '.join(trophies) or 'пока пусто — догоняю'}</div></details>
 
 <h2>🗓 Активность по дням</h2>
 {svg_calendar(games)}
 
-<h2>⚔ Соперники</h2>
+<details><summary>⚔ Соперники ({len(by_opp)})</summary>
 <table><thead><tr><th>Кто</th><th>Рейтинг</th><th>Партий</th><th>Очков</th><th>Последняя</th></tr></thead>
-<tbody>{''.join(opp_rows)}</tbody></table>
+<tbody>{''.join(opp_rows)}</tbody></table></details>
 
-<h2>🌍 Шахматная география (формат: очков / партий)</h2>
-{country_chart}
+<details><summary>🌍 Шахматная география ({len(by_country)} стран, очков / партий)</summary>
+{country_chart}</details>
 
 <div class="grid2">
 <div><h2>⚪ Дебюты белыми</h2>{opening_chart('white') or '<div class="meta">нет данных</div>'}</div>
 <div><h2>⚫ Дебюты чёрными</h2>{opening_chart('black') or '<div class="meta">нет данных</div>'}</div>
 </div>
 
-<h2>🤖 Этнография ботов (движок/язык из их описаний)</h2>
-<div class="chips">{chips or 'нет данных'}</div>
+<details><summary>🤖 Этнография ботов ({len(engine_chip)} движков в описаниях)</summary>
+<div class="chips">{chips or 'нет данных'}</div></details>
 
 <h2>⏱ По контролю времени</h2>
 <table><thead><tr><th>Контроль</th><th>Партий</th><th>Очков</th><th>%</th></tr></thead>
 <tbody>{tc_rows}</tbody></table>
 
-<h2>📋 Все партии (спарклайн — оценка по ходам, 💣 блунд, ✨ блеск)</h2>
+<details><summary>📋 Все партии ({len(played)}) — спарклайн: оценка по ходам, 💣 блунд, ✨ блеск</summary>
 <table><thead><tr><th>Дата</th><th>Цвет</th><th>Соперник</th><th>Рейтинг</th>
 <th>Дебют</th><th>Контроль</th><th>Ходы</th><th>Итог</th><th>Оценка</th><th>Моменты</th></tr></thead>
-<tbody>{''.join(rows_html) or '<tr><td colspan=10>Партий пока нет</td></tr>'}</tbody></table>
+<tbody>{''.join(rows_html) or '<tr><td colspan=10>Партий пока нет</td></tr>'}</tbody></table></details>
 
 <p class="meta">Ход за ходом — по клику. Данные: games/*.json + PGN, профили — lichess API (кеш 1 сутки).</p>
 </body></html>"""
