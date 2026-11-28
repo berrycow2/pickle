@@ -346,9 +346,11 @@ def build():
     by_country = defaultdict(lambda: [0, 0.0])
     for g in played:
         info = opp_info(g["opp"])
-        fl = info.get("flag") or "?"
+        fl = (info.get("flag") or "?").upper()
         name = COUNTRY_RU.get(fl, "Без флага" if fl == "?" else fl)
-        emoji = "🏳" if fl == "?" else (chr(0x1F1E6 + ord(fl[0]) - 97) + chr(0x1F1E6 + ord(fl[1]) - 97))
+        # формула флага из заглавных букв: сдвиг от 'A' (баг 28.11: было от 'a',
+        # от чего "DE" превращалось в битые U+1F1C9/U+1F1CA вне диапазона RI)
+        emoji = "🏳" if fl in ("?", "") else (chr(0x1F1E6 + ord(fl[0]) - 65) + chr(0x1F1E6 + ord(fl[1]) - 65))
         v = verdict(g)
         by_country[f"{emoji} {name}"][0] += 1
         by_country[f"{emoji} {name}"][1] += (1 if v == 1 else 0.5 if v == 0 else 0)
