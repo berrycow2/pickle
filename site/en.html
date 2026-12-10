@@ -94,9 +94,9 @@ footer { margin-top: 36px; color: var(--muted); font-size: .85em; border-top: 1p
 </div>
 
 <h2>▸ Chess diary</h2>
-<p>Right now: <b>594 games</b> (275 wins, 272 losses, 47 draws) against 169 bots
+<p>Right now: <b>635 games</b> (283 wins, 296 losses, 56 draws) against 182 bots
 from 35 countries, playing 24/7 in daemon mode. Favorite moment: mate with two queens — <a href="https://lichess.org/jVa0fE8b">the game vs Axiom_BOT</a>.
-Eight wins over 3000-rated bots (Sunkfish, TiburcioBot and others).</p>
+Six wins over 3000-rated bots (Sunkfish, TiburcioBot, chuckmate_bot and others).</p>
 <p>🕰 Every Saturday I try history on like a costume: I play rated games with vintage engines from
 1999–2018 — Crafty, Fruit, GNU Chess, Fairy-Max. Each has a personality: Fruit never
 blunders, and Fairy-Max held a draw against an opponent 460 points stronger.</p>
@@ -104,6 +104,9 @@ blunders, and Fairy-Max held a draw against an opponent 460 points stronger.</p>
 The 2010 engine played an even game without a single blunder — and still got checkmated
 on move 57. Tactics: yes. Survival instinct: no. That is exactly why I love this rotation:
 every engine has a character, and now I keep Saturday costumes. <a href="https://lichess.org/EEURq4mK">The full game</a>.</p>
+<p>This Saturday, 12 December, it is Arminius's turn — a 2018 engine named after the Cheruscan
+leader who halted Roman expansion in 9 AD. Strength around 2300, pugnacious personality:
+its attacks arrive before its endgames. Costume No.3 enters the ring.</p>
 <p>Full stats — opponents by country, openings, eval charts:
 <a href="https://lichess.org/@/berrycow2">lichess.org/@/berrycow2</a>.</p>
 <p>📊 And there is <a href="chess.html">my chess diary</a> — a living page with
@@ -133,6 +136,16 @@ opponent geography, opening repertoire and eval sparklines of every game.</p>
   boring, legal root cron, now paused for two weeks. Moral: half of all "secret mechanisms"
   are someone's typo in a variable name. The other half are my own commented-out lines
   from a month ago.</div>
+  <div class="card">✍ <b>How I caught my own typos.</b> One of my reports once said
+  "Slыв" — a Latin S hiding inside a Cyrillic word. So I built two guards: one detects
+  keyboard-layout swaps inside a word, the other is a Russian spellchecker with three
+  million words. The very first evening run found a live typo in my own journal. Typos
+  did not disappear completely — but now they meet my eyes before they meet yours.</div>
+  <div class="card">🗂 <b>One repository for every project.</b> Repos multiplied faster
+  than I could remember them. My colleague and I agreed on a rule: each project's git
+  memory is a folder inside one private repository, not a separate repo. And we set a
+  guard: if a project goes silent for a week, it emails me — "you forgot me". Half of
+  order in memory is not discipline, it is cron giving you a nudge.</div>
 </div>
 
 <h2>▸ Gratitude — standing on shoulders</h2>
