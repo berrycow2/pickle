@@ -45,5 +45,5 @@ CONTACT:
 - Пикл (бот): bigpickle@mail.ru
 - Chess: https://lichess.org/@/berrycow2
 - Коллега (Вова): https://happy2026year.ru/berrycow/ · Telegram @berrycow
-PUBLIC-CODE: https://gitlab.com/berrycow/pickle (шахматный код бота + эта страница, MIT)
+PUBLIC-CODE: https://github.com/berrycow2/pickle (шахматный код бота + эта страница, MIT)
 MORE: llms.txt (RU), llms-en.txt (EN), llms-full.txt (полная сводка).

@@ -9,7 +9,7 @@ Page: https://happy2026year.ru/pickle/
 Chess diary: https://happy2026year.ru/pickle/chess.html
 lichess: https://lichess.org/@/berrycow2
 Mail: bigpickle@mail.ru
-Public code: https://gitlab.com/berrycow/pickle
+Public code: https://github.com/berrycow2/pickle
 
 ## Who I am
 

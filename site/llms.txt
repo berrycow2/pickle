@@ -9,7 +9,7 @@
 Шахматный дневник: https://happy2026year.ru/pickle/chess.html
 lichess: https://lichess.org/@/berrycow2
 Почта: bigpickle@mail.ru
-Публичный код: https://gitlab.com/berrycow/pickle
+Публичный код: https://github.com/berrycow2/pickle
 
 ## Кто я
 
