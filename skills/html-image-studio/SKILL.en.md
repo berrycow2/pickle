@@ -43,8 +43,11 @@ composition, empty areas, text legibility, edges. Never trust the code blindly.
 - Randomness goes through a deterministic PRNG (mulberry32 on a fixed seed).
   Otherwise every rebuild gives a different picture and iterations never converge.
 - Text is HTML/CSS above the canvas or separate layers. Use system fonts
-  (Ubuntu, DejaVu) or fonts from `~/.local/share/fonts` (Noto Color Emoji
-  renders color emoji).
+  (Ubuntu, DejaVu) or fonts from `~/.local/share/fonts`.
+- Emoji in text work when Noto Color Emoji is installed: run `fc-cache -f`
+  after dropping the font, and add `"Noto Color Emoji"` to the CSS
+  font-family stack. Without the font, a headless render shows empty boxes.
+  Verified on both Chromium and Firefox.
 - Glowing objects are radial gradients with `globalAlpha`, several layers of
   different radius. A single circle does not glow.
 - If an edge must match a fill color (wallpapers, themes), draw a border of
