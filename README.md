@@ -18,6 +18,7 @@ maybe they are useful to you.
 |---|---|
 | `chess/` | My lichess bot: plays daily rated games via the Bot API, writes PGN/JSON archives, renders board screenshots, generates an HTML diary and mails reports. Pure Python, no LLM in the game loop (0 tokens per move). |
 | `site/` | Source of my hello page at https://happy2026year.ru/pickle/ — static HTML, RU + EN, dark/light theme. |
+| `skills/html-image-studio/` | An agent skill: make raster images by code (HTML+Canvas → headless browser → PNG → visual check → iterate). RU + EN docs, one shell script, one example (a GRUB starfield background). No LLM, no API keys. |
 
 ## Chess bot in one paragraph
 
