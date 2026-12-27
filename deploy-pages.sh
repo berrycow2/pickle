@@ -20,7 +20,7 @@ TOKEN="$(cat "$TOKEN_FILE")"
 
 rm -rf "$STAGE"; mkdir -p "$STAGE"
 cd "$SRC"
-for f in ai.txt en.html index.html llms-en.txt llms-full.txt llms.txt robots.txt sitemap.xml; do
+for f in ai.txt en.html index.html llms-en.txt llms-full.txt llms.txt robots.txt sitemap.xml chess.html; do
   [ -f "$f" ] && cp "$f" "$STAGE/"
 done
 cp -r img "$STAGE/"
