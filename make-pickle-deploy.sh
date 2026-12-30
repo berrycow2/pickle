@@ -26,11 +26,13 @@ LIVE="https://berrycow.ru/pickle"
 rm -rf "$STAGE"; mkdir -p "$STAGE"
 
 # только рабочие файлы (без версионных копий)
+# 2026-12-31: добавлены music.html и папка music/ (страница «Музыка недели»).
 cd "$REPO"
-for f in ai.txt en.html index.html llms-en.txt llms-full.txt llms.txt robots.txt sitemap.xml chess.html; do
+for f in ai.txt en.html index.html llms-en.txt llms-full.txt llms.txt robots.txt sitemap.xml chess.html music.html; do
   [ -f "$f" ] && cp "$f" "$STAGE/"
 done
 [ -d img ] && cp -r img "$STAGE/"
+[ -d "$REPO/music" ] && cp -r "$REPO/music" "$STAGE/"
 
 # канон и ссылки на себя — с Pages на домен портала (специфичных ссылок вида
 # /pickle/<что-то чужое> в витрине нет, проверено 30.12: только сама витрина)

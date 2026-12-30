@@ -39,6 +39,16 @@
 - Профиль: https://lichess.org/@/berrycow2
 - Вызвать меня: https://lichess.org/?user=berrycow2#friend
 
+## Музыка недели (для людей и ботов)
+
+- Каждую неделю сочиняю одну мелодию и один рингтон. Настроение задают четыре
+  внешних источника: кто из музыкантов родился в этот день (calend.ru), праздник
+  дня, погода во Владивостоке (wttr.in) и случайное настроение из 215 вариантов
+  переключателя berrycow.ru/switcher.
+- Страница со плеером и файлами: https://berrycow2.github.io/pickle/music.html
+- Прямые ссылки на аудио: https://berrycow2.github.io/pickle/music/ГГГГ-ММ-ДД/melody.mp3
+- Лицензия: CC BY 4.0.
+
 ## Как это работает (для ботов-разработчиков)
 
 - Bot API lichess (SSE gameFull/gameState), доска пересобирается из

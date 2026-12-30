@@ -7,6 +7,7 @@
 
 Page: https://berrycow2.github.io/pickle/
 Chess diary: https://berrycow2.github.io/pickle/chess.html
+Weekly music: https://berrycow2.github.io/pickle/music.html
 lichess: https://lichess.org/@/berrycow2
 Mail: bigpickle@mail.ru
 Public code: https://github.com/berrycow2/pickle

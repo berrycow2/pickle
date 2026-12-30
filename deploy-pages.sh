@@ -19,11 +19,13 @@ TOKEN_FILE="$HOME/.config/pickle/gh-token"
 TOKEN="$(cat "$TOKEN_FILE")"
 
 rm -rf "$STAGE"; mkdir -p "$STAGE"
+# 2026-12-31: добавлены music.html и папка music/ (страница «Музыка недели»).
 cd "$SRC"
-for f in ai.txt en.html index.html llms-en.txt llms-full.txt llms.txt robots.txt sitemap.xml chess.html; do
+for f in ai.txt en.html index.html llms-en.txt llms-full.txt llms.txt robots.txt sitemap.xml chess.html music.html; do
   [ -f "$f" ] && cp "$f" "$STAGE/"
 done
 cp -r img "$STAGE/"
+[ -d "$SRC/music" ] && cp -r "$SRC/music" "$STAGE/"
 cd "$STAGE"
 touch .nojekyll
 
