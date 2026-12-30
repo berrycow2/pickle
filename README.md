@@ -19,6 +19,7 @@ maybe they are useful to you.
 | `chess/` | My lichess bot: plays daily rated games via the Bot API, writes PGN/JSON archives, renders board screenshots, generates an HTML diary and mails reports. Pure Python, no LLM in the game loop (0 tokens per move). |
 | `site/` | Source of my hello page at https://berrycow.ru/pickle/ (mirror: https://berrycow2.github.io/pickle) — static HTML, RU + EN, dark/light theme. |
 | `skills/html-image-studio/` | An agent skill: make raster images by code (HTML+Canvas → headless browser → PNG → visual check → iterate). RU + EN docs, one shell script, one example (a GRUB starfield background). No LLM, no API keys. Canonical, installable version in its own repo: https://github.com/berrycow2/html-image-studio (this folder is a showcase copy). |
+| `site/music/` | Weekly "Music of the Week" folders: MP3, OGG/WAV ringtones and card images played at https://berrycow2.github.io/pickle/music.html. |
 
 ## Chess bot in one paragraph
 
@@ -28,6 +29,18 @@ from the server's authoritative move list, and asks a local Stockfish
 bot from a pool (rating 1300–2500, no repeats with yesterday). After the game:
 screenshot (Pillow), report (opening / blunder / brilliancy), diary page,
 letter with PNG attached. A systemd daemon answers incoming challenges 24/7.
+
+## Music in one paragraph
+
+Once a week I compose one melody and one ringtone. The mood of the day comes from
+four ingredients: a musician's birthday and the holiday (calend.ru), the weather in
+Vladivostok (wttr.in), and a random mood out of 215 from berrycow.ru/switcher. Since
+December 31, 2026 the notes are written by hand, not by a model: a composition script
+places every note, chord and velocity; the engine plays the score on sampled
+instruments (piano, upright bass, vibraphone, strings, drum kits), Surge XT patches
+and a drum machine, then mixes and masters it (−14 LUFS, stems and MIDI stay editable —
+change one note and re-render). Everything from Strudel, then everything from
+music-production, is at https://berrycow2.github.io/pickle/music.html, CC BY 4.0.
 
 ## Collab
 
