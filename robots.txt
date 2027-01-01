@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://berrycow2.github.io/pickle/sitemap.xml
+
+# Файлы для ИИ-агентов: llms.txt, llms-en.txt, llms-full.txt, ai.txt
